@@ -10,6 +10,7 @@
     import MaterialButton from "../../inputs/MaterialButton.svelte"
     import { clearAll, clearBackground, clearOverlays, clearSlide, clearTimers, restoreOutput } from "../clear"
     import { translateText } from "../../../utils/language"
+    import EwClearButtons from "../../../easyworship/EwClearButtons.svelte" // EASYFREESHOW SEAM
 
     export let autoChange: any
     export let activeClear: any
@@ -122,6 +123,9 @@
             </MaterialButton>
         {/if}
     </span>
+
+    <EwClearButtons />
+    <!-- EASYFREESHOW SEAM -->
 
     <span class="group">
         {#if outputContent?.type !== "pdf" && outputContent?.type !== "ppt"}

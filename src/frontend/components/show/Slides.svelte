@@ -1,6 +1,7 @@
 <script lang="ts">
     import { onDestroy, onMount } from "svelte"
     import { activeEdit, activeFocus, activePage, activePopup, alertMessage, cachedShowsData, categories, focusMode, lessonsLoaded, notFound, outLocked, outputs, outputSlideCache, showsCache, slidesOptions, special, templates } from "../../stores"
+    import { allowSlideProject } from "../../easyworship" // EASYFREESHOW SEAM
     import { hasNewerUpdate, wait } from "../../utils/common"
     import { getAccess } from "../../utils/profile"
     import { videoExtensions } from "../../values/extensions"
@@ -94,6 +95,7 @@
     let nextScrollTimeout: NodeJS.Timeout | null = null
     let disableAutoScroll = false
     function slideClick(e: any, index: number) {
+        if (!allowSlideProject(e, { showId, layout: activeLayout, index, projectIndex })) return // EASYFREESHOW SEAM
         // TODO: duplicate function of "preview:126 - updateOut"
         if ($outLocked || e.ctrlKey || e.metaKey || e.shiftKey) return
 

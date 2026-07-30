@@ -36,6 +36,7 @@ import { deleteShows, deleteShowsNotIndexed, getAllShows, getEmptyShows, refresh
 import { correctSpelling } from "../utils/spellcheck"
 import { executeSpotifyCommand, getSpotifyState } from "../utils/spotify"
 import checkForUpdates from "../utils/updater"
+import { easyworshipResponses } from "./easyworshipResponses" // EASYFREESHOW SEAM
 import { sendToMain } from "./main"
 
 // no need to await Promise returns here
@@ -258,7 +259,8 @@ export const mainResponses: MainResponses = {
             sendToMain(ToMain.MEDIA_DOWNLOAD_PROGRESS, { url: "ffmpeg", name: "FFmpeg", progress: 0, total: 0, status: "error" })
             return { success: false, error: error?.message || "Unknown download error" }
         }
-    }
+    },
+    ...easyworshipResponses // EASYFREESHOW SEAM
 }
 
 /// ///////

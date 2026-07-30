@@ -3,6 +3,8 @@
     import { DEFAULT_WIDTH, isDarkTheme } from "../../../utils/common"
     import { formatSearch } from "../../../utils/search"
     import { getNormalizedKey, previewCtrlShortcuts, previewShortcuts } from "../../../utils/shortcuts"
+    import EwPreviewStepper from "../../../easyworship/EwPreviewStepper.svelte" // EASYFREESHOW SEAM
+    import { handleEwKeydown } from "../../../easyworship/keys" // EASYFREESHOW SEAM
     import { runAction } from "../../actions/actions"
     import { getSlideText } from "../../edit/scripts/textStyle"
     import Icon from "../../helpers/Icon.svelte"
@@ -42,6 +44,7 @@
     function keydown(e: KeyboardEvent) {
         if ($contextActive) return
         if ($guideActive || $activePopup === "assign_shortcut") return
+        if (handleEwKeydown(e)) return // EASYFREESHOW SEAM
         if ((e.ctrlKey || e.metaKey || e.altKey) && previewCtrlShortcuts[e.key]) {
             e.preventDefault()
             previewCtrlShortcuts[e.key]()
@@ -274,6 +277,9 @@
     {/if}
 
     {#if $activePage === "show"}
+        <EwPreviewStepper />
+        <!-- EASYFREESHOW SEAM -->
+
         <div class="section" style="margin-top: 2px;">
             <ClearButtons bind:autoChange activeClear={updatedActiveClear} on:update={(e) => (activeClear = e.detail)} />
 

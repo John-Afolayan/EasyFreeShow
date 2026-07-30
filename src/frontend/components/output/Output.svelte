@@ -9,6 +9,7 @@
     import { allOutputs, colorbars, currentWindow, drawSettings, drawTool, effects, media, outputs, overlays, showsCache, styles, templates, transitionData } from "../../stores"
     import { wait } from "../../utils/common"
     import { custom } from "../../utils/transitions"
+    import EwOutputLayer from "../../easyworship/EwOutputLayer.svelte" // EASYFREESHOW SEAM
     import Draw from "../draw/Draw.svelte"
     import { clone } from "../helpers/array"
     import { defaultLayers, getCurrentStyle, getMetadata, getOutputLines, getOutputTransitions, getResolution, getSlideFilter, getStyleTemplate, setTemplateStyle } from "../helpers/output"
@@ -402,6 +403,9 @@
     {#if zoomActive}
         <Draw />
     {/if}
+
+    <EwOutputLayer {outputId} />
+    <!-- EASYFREESHOW SEAM -->
 </Zoomed>
 
 <style>

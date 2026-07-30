@@ -172,7 +172,9 @@ export enum Main {
     SPOTIFY_COMMAND = "SPOTIFY_COMMAND",
     // FFmpeg Download
     FFMPEG_CHECK = "FFMPEG_CHECK",
-    FFMPEG_DOWNLOAD = "FFMPEG_DOWNLOAD"
+    FFMPEG_DOWNLOAD = "FFMPEG_DOWNLOAD",
+    // EASYFREESHOW SEAM
+    EW_MOVE_MAIN_WINDOW = "EW_MOVE_MAIN_WINDOW"
 }
 
 export interface MainSendPayloads {
@@ -274,6 +276,8 @@ export interface MainSendPayloads {
     // FFmpeg
     [Main.FFMPEG_CHECK]: undefined
     [Main.FFMPEG_DOWNLOAD]: undefined
+    // EASYFREESHOW SEAM
+    [Main.EW_MOVE_MAIN_WINDOW]: { x: number; y: number; width: number; height: number }
 }
 
 export interface MainReturnPayloads {

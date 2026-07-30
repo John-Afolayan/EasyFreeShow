@@ -1,0 +1,52 @@
+# Local / unsigned build config for the EasyFreeShow fork.
+#
+# This is a copy of electron-builder.yaml with three deliberate differences:
+#   1. no `azureSignOptions` - that is ChurchApps' Azure Trusted Signing certificate,
+#      which a local build cannot use. Builds produced with this file are UNSIGNED,
+#      so Windows SmartScreen will warn on first run.
+#   2. productName / appId renamed, so EasyFreeShow installs alongside stock FreeShow
+#      instead of overwriting it and sharing its settings folder.
+#   3. Windows only - keeps this file small and easy to re-sync with upstream.
+#
+# Kept as a SEPARATE FILE rather than editing electron-builder.yaml, so upstream
+# changes to the original never conflict. See docs/UPSTREAM-SEAMS.md.
+#
+# Usage:
+#   npm run build
+#   npx electron-builder --config config/building/electron-builder-local.yaml --win nsis
+
+appId: app.easyfreeshow
+productName: EasyFreeShow
+artifactName: EasyFreeShow-${version}-${arch}.${ext}
+
+directories:
+    output: dist
+
+files:
+    - build/electron/**
+    - build/types/**
+    - public/**
+    - "!node_modules/@napi-rs"
+    - "!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,test,tests}"
+    - "!**/node_modules/*/{*.d.ts,*.ts,*.map}"
+    - "!**/node_modules/{@types,typescript}/**"
+    - "!**/node_modules/**/*.pdb"
+    - "!**/node_modules/**/obj/**"
+
+extraResources:
+    - from: node_modules/slideshow/
+      to: slideshow
+      filter:
+          - connector-*
+
+win:
+    target: NSIS
+    icon: build/public/icon.png
+    asarUnpack:
+        - "**/node_modules/macadam/**/*.node"
+        - "**/node_modules/libspotifyctl/**/*"
+
+nsis:
+    oneClick: false
+    allowToChangeInstallationDirectory: true
+    perMachine: false

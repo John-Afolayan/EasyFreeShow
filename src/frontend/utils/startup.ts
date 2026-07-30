@@ -5,6 +5,7 @@ import { Main } from "../../types/IPC/Main"
 import { checkStartupActions } from "../components/actions/actions"
 import { getTimeFromInterval } from "../components/helpers/time"
 import { requestMain, requestMainMultiple, sendMain, sendMainMultiple } from "../IPC/main"
+import { initEasyWorship } from "../easyworship" // EASYFREESHOW SEAM
 import { cameraManager } from "../media/cameraManager"
 import { activePopup, alertMessage, cachePath, cloudSyncData, contentProviderData, currentWindow, dataPath, deviceId, driveKeys, isDev, loaded, loadedState, os, providerConnections, shows, special, version, windowState } from "../stores"
 import { startTracking } from "./analytics"
@@ -54,6 +55,7 @@ export async function startup() {
 }
 
 async function startupMain() {
+    initEasyWorship() // EASYFREESHOW SEAM
     setLanguage("", true)
     setupMainReceivers()
     getMainData()

@@ -17,6 +17,7 @@ import { OutputHelper } from "../components/helpers/OutputHelper"
 import { clearAll, clearBackground, clearSlide } from "../components/output/clear"
 import { getRecentlyUsedProjects, openProject } from "../components/show/project"
 import { importFromClipboard } from "../converters/importHelpers"
+import { handleEwKeydown } from "../easyworship/keys" // EASYFREESHOW SEAM
 import { addSection } from "../converters/project"
 import { requestMain, sendMain } from "../IPC/main"
 import { changeSlidesView } from "../show/slides"
@@ -150,6 +151,8 @@ export function keydown(e: KeyboardEvent) {
     }
 
     if (get(guideActive)) return
+
+    if (handleEwKeydown(e)) return // EASYFREESHOW SEAM
 
     // clicking e.g. "Show" tab button will focus that making number tab change not work
     if (document.activeElement?.nodeName === "BUTTON") (document.activeElement as any).blur()
